@@ -14,54 +14,54 @@
 Using the same conventions as above, the following rules are used to prove sequents in classical linear logic.
 
 Identity
-$ #text(fill: blue, $ A tack.r A quad ("Id") $) $
+$ #text(fill: blue, $ ("Id") quad A tack.r A $) $
 
 Cut
-$ #text(fill: blue, $ display((Gamma tack.r #blk($Lambda, thin$)A quad A, Delta tack.r Pi) / (Gamma, Delta tack.r #blk($Lambda, thin$)Pi)) quad ("Cut") $) $
+$ #text(fill: blue, $ ("Cut") quad display((Gamma tack.r #blk($Lambda, thin$)A quad A, Delta tack.r Pi) / (Gamma, Delta tack.r #blk($Lambda, thin$)Pi)) $) $
 
 Exchange
-$ #text(fill: blue, $ display((Gamma, A, B, Delta tack.r Pi) / (Gamma, B, A, Delta tack.r Pi)) quad ("XL") $)
+$ #text(fill: blue, $ ("XL") quad display((Gamma, A, B, Delta tack.r Pi) / (Gamma, B, A, Delta tack.r Pi)) $)
   wide
-  (Gamma tack.r Pi, A, B, Lambda) / (Gamma tack.r Pi, B, A, Lambda) quad ("XR") $
+  ("XR") quad (Gamma tack.r Pi, A, B, Lambda) / (Gamma tack.r Pi, B, A, Lambda) $
 
 Linear Negation
-$ (Gamma tack.r Lambda, A) / (A^bot, Gamma tack.r Lambda) quad ((\_)^bot upright("L"))
+$ ((\_)^bot upright("L")) quad (Gamma tack.r Lambda, A) / (A^bot, Gamma tack.r Lambda)
   wide
-  (A, Gamma tack.r Lambda) / (Gamma tack.r Lambda, A^bot) quad ((\_)^bot upright("R")) $
+  ((\_)^bot upright("R")) quad (A, Gamma tack.r Lambda) / (Gamma tack.r Lambda, A^bot) $
 
 Multiplicative Conjunction (Tensor)
-$ #text(fill: blue, $ display((Gamma, A, B tack.r Pi) / (Gamma, A tensor B tack.r Pi)) quad (tensor upright("L")) $)
+$ #text(fill: blue, $ (tensor upright("L")) quad display((Gamma, A, B tack.r Pi) / (Gamma, A tensor B tack.r Pi)) $)
   wide
-  #text(fill: blue, $ display((Gamma tack.r A#blk($, Pi$) quad Delta tack.r B#blk($, Lambda$)) / (Gamma, Delta tack.r A tensor B#blk($, Pi, Lambda$))) quad (tensor upright("R")) $) $
+  #text(fill: blue, $ (tensor upright("R")) quad display((Gamma tack.r A#blk($, Pi$) quad Delta tack.r B#blk($, Lambda$)) / (Gamma, Delta tack.r A tensor B#blk($, Pi, Lambda$))) $) $
 
 Multiplicative Disjunction (Par)
-$ (Gamma, A tack.r Pi quad Delta, B tack.r Lambda) / (Gamma, Delta, A par B tack.r Pi, Lambda) quad (par upright("L"))
+$ (par upright("L")) quad (Gamma, A tack.r Pi quad Delta, B tack.r Lambda) / (Gamma, Delta, A par B tack.r Pi, Lambda)
   wide
-  (Gamma tack.r A, B, Pi) / (Gamma tack.r A par B, Pi) quad (par upright("R")) $
+  (par upright("R")) quad (Gamma tack.r A, B, Pi) / (Gamma tack.r A par B, Pi) $
 
 Additive Conjunction (With)
-$ #text(fill: blue, $ display((Gamma, A_i tack.r Pi) / (Gamma, A_1 \& A_2 tack.r Pi)) quad (\& upright("L")_i) $)
+$ #text(fill: blue, $ (\& upright("L")_i) quad display((Gamma, A_i tack.r Pi) / (Gamma, A_1 \& A_2 tack.r Pi)) $)
   wide
-  #text(fill: blue, $ display((Gamma tack.r A#blk($, Pi$) quad Gamma tack.r B#blk($, Pi$)) / (Gamma tack.r A \& B#blk($, Pi$))) quad (\& upright("R")) $) $
+  #text(fill: blue, $ (\& upright("R")) quad display((Gamma tack.r A#blk($, Pi$) quad Gamma tack.r B#blk($, Pi$)) / (Gamma tack.r A \& B#blk($, Pi$))) $) $
 
 Additive Disjunction (Plus)
-$ #text(fill: blue, $ display((Gamma, A tack.r Pi quad Gamma, B tack.r Pi) / (Gamma, A oplus B tack.r Pi)) quad (oplus upright("L")) $)
+$ #text(fill: blue, $ (oplus upright("L")) quad display((Gamma, A tack.r Pi quad Gamma, B tack.r Pi) / (Gamma, A oplus B tack.r Pi)) $)
   wide
-  #text(fill: blue, $ display((Gamma tack.r A_i#blk($, Pi$)) / (Gamma tack.r A_1 oplus A_2#blk($, Pi$))) quad (oplus upright("R")_i) $) $
+  #text(fill: blue, $ (oplus upright("R")_i) quad display((Gamma tack.r A_i#blk($, Pi$)) / (Gamma tack.r A_1 oplus A_2#blk($, Pi$))) $) $
 
 Exponentials: Weakening, Contraction, Dereliction, Promotion / Storage
-$ #text(fill: blue, $ display((Gamma tack.r Pi) / (Gamma, !A tack.r Pi)) quad (!"W") $)
+$ #text(fill: blue, $ (!"W") quad display((Gamma tack.r Pi) / (Gamma, !A tack.r Pi)) $)
   wide
-  (Gamma tack.r Pi) / (Gamma tack.r ?A, Pi) quad (?"W") $
+  (?"W") quad (Gamma tack.r Pi) / (Gamma tack.r ?A, Pi) $
 
-$ #text(fill: blue, $ display((Gamma, !A, !A tack.r Pi) / (Gamma, !A tack.r Pi)) quad (!"C") $)
+$ #text(fill: blue, $ (!"C") quad display((Gamma, !A, !A tack.r Pi) / (Gamma, !A tack.r Pi)) $)
   wide
-  (Gamma tack.r ?A, ?A, Pi) / (Gamma tack.r ?A, Pi) quad (?"C") $
+  (?"C") quad (Gamma tack.r ?A, ?A, Pi) / (Gamma tack.r ?A, Pi) $
 
-$ #text(fill: blue, $ display((Gamma, A tack.r Pi) / (Gamma, !A tack.r Pi)) quad (!"D") $)
+$ #text(fill: blue, $ (!"D") quad display((Gamma, A tack.r Pi) / (Gamma, !A tack.r Pi)) $)
   wide
-  (Gamma tack.r A, Pi) / (Gamma tack.r ?A, Pi) quad (?"D") $
+  (?"D") quad (Gamma tack.r A, Pi) / (Gamma tack.r ?A, Pi) $
 
-$ (!Gamma, B tack.r ?Pi) / (!Gamma, ?B tack.r ?Pi) quad (? upright("L")^(!?))
+$ (? upright("L")^(!?)) quad (!Gamma, B tack.r ?Pi) / (!Gamma, ?B tack.r ?Pi)
   wide
-  #text(fill: blue, $ display((!Gamma tack.r B#blk($, ?Pi$)) / (!Gamma tack.r !B#blk($, ?Pi$))) quad (! upright("R")^(!?)) $) $
+  #text(fill: blue, $ (! upright("R")^(!?)) quad display((!Gamma tack.r B#blk($, ?Pi$)) / (!Gamma tack.r !B#blk($, ?Pi$))) $) $
