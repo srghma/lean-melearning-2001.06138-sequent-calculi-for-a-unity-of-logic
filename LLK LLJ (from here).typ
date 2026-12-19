@@ -15,6 +15,9 @@
 // Prettified rule label helper
 #let rname(s) = text(size: 0.78em, smallcaps(s))
 
+// Helper to mark LLK-only parts inside a blue LLJ rule in black
+#let blk(body) = text(fill: black, body)
+
 // Small visible section header spanning both columns
 #let hdr(s) = grid.cell(
   colspan: 2,
@@ -75,8 +78,8 @@ The sequent calculus *LLK* for CLL consists of the axioms and the rules displaye
       premises: (),
       left: [(Id)],
       ill: true),
-    pt($Delta, Delta' tack Gamma, Gamma'$,
-      premises: ($Delta tack B, Gamma$, $Delta', B tack Gamma'$),
+    pt($Delta, Delta' tack #blk($Gamma, thin$)Gamma'$,
+      premises: ($Delta tack B#blk($, Gamma$)$, $Delta', B tack Gamma'$),
       left: [(Cut)],
       ill: true),
 
@@ -102,8 +105,8 @@ The sequent calculus *LLK* for CLL consists of the axioms and the rules displaye
       premises: ($Delta, A_1, A_2 tack Gamma$,),
       left: [($tensor$L)],
       ill: true),
-    pt($Delta_1, Delta_2 tack B_1 tensor B_2, Gamma_1, Gamma_2$,
-      premises: ($Delta_1 tack B_1, Gamma_1$, $Delta_2 tack B_2, Gamma_2$),
+    pt($Delta_1, Delta_2 tack B_1 tensor B_2#blk($, Gamma_1, Gamma_2$)$,
+      premises: ($Delta_1 tack B_1#blk($, Gamma_1$)$, $Delta_2 tack B_2#blk($, Gamma_2$)$),
       left: [($tensor$R)],
       ill: true),
 
@@ -121,8 +124,8 @@ The sequent calculus *LLK* for CLL consists of the axioms and the rules displaye
       left: [($with$L$#sub[i]$)],
       right: [($i in overline(2)$)],
       ill: true),
-    pt($Delta tack B_1 with B_2, Gamma$,
-      premises: ($Delta tack B_1, Gamma$, $Delta tack B_2, Gamma$),
+    pt($Delta tack B_1 with B_2#blk($, Gamma$)$,
+      premises: ($Delta tack B_1#blk($, Gamma$)$, $Delta tack B_2#blk($, Gamma$)$),
       left: [($with$R)],
       ill: true),
 
@@ -131,8 +134,8 @@ The sequent calculus *LLK* for CLL consists of the axioms and the rules displaye
       premises: ($Delta, A_1 tack Gamma$, $Delta, A_2 tack Gamma$),
       left: [($plus$L)],
       ill: true),
-    pt($Delta tack B_1 plus B_2, Gamma$,
-      premises: ($Delta tack B_i, Gamma$,),
+    pt($Delta tack B_1 plus B_2#blk($, Gamma$)$,
+      premises: ($Delta tack B_i#blk($, Gamma$)$,),
       left: [($plus$R$#sub[i]$)],
       right: [($i in overline(2)$)],
       ill: true),
@@ -165,8 +168,8 @@ The sequent calculus *LLK* for CLL consists of the axioms and the rules displaye
     pt($oc Delta, wn A tack wn Gamma$,
       premises: ($oc Delta, A tack wn Gamma$,),
       left: [($? upright("L")^(!?)$)]),
-    pt($oc Delta tack oc B, wn Gamma$,
-      premises: ($oc Delta tack B, wn Gamma$,),
+    pt($oc Delta tack oc B#blk($, wn Gamma$)$,
+      premises: ($oc Delta tack B#blk($, wn Gamma$)$,),
       left: [($! upright("R")^(!?)$)],
       ill: true),
 
@@ -224,4 +227,3 @@ as well as the following rules on up-linear implication:
       ill: true),
   )
 ]
-
