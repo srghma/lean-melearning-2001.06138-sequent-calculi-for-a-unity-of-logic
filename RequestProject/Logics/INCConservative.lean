@@ -482,6 +482,27 @@ theorem LJm.toLLJ_of_conservative (ι : Bool) (hcons : ILL.ILCConservative (α :
     ILL.LLJ (Δ'.map .bang) C' :=
   LJ.toLLJ_of_conservative ι hcons h.toLJ hΔ hC
 
+/-- Conditional on `ILe.UnlinConservative ι`, Girard's translation reflects provability from
+`ILC ι` back to `LJm` on `ff`-free formulas. -/
+theorem ILC_toLJm_of_unlinConservative (ι : Bool)
+    (hcons : ILe.UnlinConservative (α := α) ι)
+    {Δ : Multiset (IL.Formula α)} {B : IL.Formula α}
+    {Δ' : Multiset (ILL.Formula α)} {B' : ILL.Formula α}
+    (hΔ : Multiset.Rel (fun A A' => girard A = some A') Δ Δ')
+    (hB : girard B = some B')
+    (h : ILLe.ILC ι ((Δ.map girardE).map .bang) {girardE B}) :
+    LJm Δ (some B) := by
+  have map_eq : Δ.map girardE = (Δ.map embed).map ILe.T := by
+    induction hΔ with
+    | zero => rfl
+    | cons hab _ ih =>
+      rw [Multiset.map_cons, Multiset.map_cons, ih, girardE_eq_T_embed hab]
+  have h1 : Unlinearisation ILLe.Formula.bang (ILLe.ILC ι)
+      ((Δ.map embed).map ILe.T) ({embed B}.map ILe.T) := by
+    unfold Unlinearisation
+    simpa [← map_eq, ← girardE_eq_T_embed hB] using h
+  exact INC.toLJm ((hcons _ _).2 h1)
+
 end IL
 
 end

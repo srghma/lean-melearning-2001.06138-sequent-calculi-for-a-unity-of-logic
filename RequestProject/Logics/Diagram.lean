@@ -258,7 +258,31 @@ theorem INC.not_exfalso (x : α) : ¬ INC {.ff} {.var x} := by
   have := INC.soundT (fun _ => False) h (by simp [Formula.evT])
   simp [Formula.evT] at this
 
+
+/-- Conservativity of `(_)_!` over **INC** (the reverse direction of `ILe.INC.toILC`):
+in the paper (§3.2) this cannot be proved for `ILC true` (`ILC_ι`) because `ILC_ι` lacks
+cut-elimination; in §3.5 it is proved for the tractable-cut restriction `ILC_ρ`. -/
+def UnlinConservative (ι : Bool) : Prop :=
+  ∀ (Δ Γ : Multiset (ILe.Formula α)),
+    INC Δ Γ ↔ Unlinearisation ILLe.Formula.bang (ILLe.ILC ι) (Δ.map T) (Γ.map T)
+
 end ILe
+
+namespace CL
+
+/-- Given `ILe.UnlinConservative true`, the lower-right `ILC true` image of `LK.toILC_viaILe`
+reflects back to `ILe.INC`. -/
+theorem LK.toINC_of_unlinConservative
+    (hcons : ILe.UnlinConservative (α := α) true)
+    {Δ Γ : Multiset (CL.Formula α)}
+    (h : ILLe.ILC true ((Δ.map Tbangwn).map .bang) ((Γ.map Tbangwn).map .wn)) :
+    ILe.INC (Δ.map Twn) ((Γ.map Twn).map .wn) := by
+  apply (hcons _ _).2
+  unfold Unlinearisation
+  rw [ILe.map_wn_T]
+  simpa only [Multiset.map_map, Function.comp_def, Tbangwn] using h
+
+end CL
 
 namespace IL
 
