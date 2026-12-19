@@ -229,7 +229,7 @@ Restricting proof derivations to _tractable_ cuts yields the substructural syste
       (1, 0),
       (1, 1),
       "hook'->",
-      fn-lbl([conservative extension], f: "IL.embed (↓)", c: "IL.incConservativeMin"),
+      fn-lbl([conservative extension], f: "IL.embed (↓)", c: "IL.incConservativeMin (↕)"),
       label-side: left,
     ),
 
@@ -318,6 +318,8 @@ The arrows in the diagrams correspond to inductive formula translations that emb
 
 #v(1.5em)
 
+#pagebreak()
+
 = 4. Grand Unified Diagram: Joining All Logics, Calculi, and Translations
 
 The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), and sequent calculus provability maps (`c:`):
@@ -376,22 +378,24 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       label-side: left,
     ),
 
-    // Middle row unlinearisation
+    // Middle row unlinearisation (moved above arrow into empty cell)
+    // ILL^e_rho is more low level than ILL^e, to prove that - F to translate formulas and C to translate proofs
+    // X ↪ Y means X is included into Y (literal inclusion, every X is alreayd in Y)
     edge(
       (1, 1),
       (2, 1),
       "->",
       fn-lbl([unlinearisation #map-oc], f: "ILe.T (←)", c: "ILe.INC.toILC (←)"),
-      label-side: right,
+      label-side: left,
     ),
 
-    // Extended to classical layer
+    // Extended to classical layer (moved to right side of vertical arrow)
     edge(
       (1, 1),
       (1, 2),
       "->",
       fn-lbl([classicalisation #map-wn], f: "CLLneg.T (↑)", c: "CLLneg.CLC.toILC (↑)"),
-      label-side: right,
+      label-side: left,
     ),
     edge(
       (2, 1),
@@ -416,7 +420,7 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       (1, 1),
       (0, 1),
       "hook->",
-      fn-lbl([substructural inclusion], note: [pure cut restriction], f: "ILC false ⊆ ILC true"),
+      fn-lbl([substructural inclusion], note: [pure cut restriction], f: "ILC false ⊆ ILC true (←)"),
       label-side: right,
     ),
 
@@ -425,7 +429,7 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       (1, 0),
       (0, 1),
       "hook'->",
-      fn-lbl([conservative ext.], f: "ILL.embed (↓)", c: "ILL.LLJ.toILC true (↓)"),
+      fn-lbl([conservative ext.], f: "ILL.embed (↙)", c: "ILL.LLJ.toILC true (↙)"),
       label-side: right,
     ),
 
@@ -434,7 +438,7 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       (0, 1),
       (1, 2),
       "->",
-      fn-lbl([classicalisation #map-wn], f: "CLLneg.T (↑)", c: "CLLneg.CLC.toILC (↑)"),
+      fn-lbl([classicalisation #map-wn], f: "CLLneg.T (↖)", c: "CLLneg.CLC.toILC (↖)"),
       label-side: left,
     ),
 
@@ -445,7 +449,7 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       (1, 2),
       "..>",
       stroke: (paint: red.darken(25%), thickness: 0.9pt),
-      fn-lbl([discard polarities], note: [removes $(-)^bot$ De Morgan], c: "CLL.LLK ⟹ CLC"),
+      fn-lbl([discard polarities], note: [removes $(-)^bot$ De Morgan], c: "CLL.LLK ⟹ CLC (→)"),
       label-side: right,
     ),
 
@@ -455,7 +459,7 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
       (0, 1),
       "-->",
       stroke: (paint: gray.darken(30%), dash: "dashed"),
-      fn-lbl([unpolarised negation], note: [replaces $(-)^bot$ with ¬], f: "CLL.Formula = ILLe.Formula"),
+      fn-lbl([unpolarised negation], note: [replaces $(-)^bot$ with ¬], f: "CLL.Formula = ILLe.Formula (↕)"),
       label-side: left,
     ),
   )
