@@ -379,7 +379,9 @@ The diagram below synthesizes all 8 formal systems, formula embeddings (`f:`), a
     ),
 
     // Middle row unlinearisation (moved above arrow into empty cell)
-    // ILL^e_rho is more low level than ILL^e, to prove that - F to translate formulas and C to translate proofs
+    // ILL^e_rho is more low level than ILL^e, to prove that
+    // - F (formula bridge?) to translate formulas
+    // - and C (theorem connective?) to translate proofs
     // X ↪ Y means X is included into Y (literal inclusion, every X is alreayd in Y)
     edge(
       (1, 1),
